@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from "react";
 import "../App.css";
 
+const safeParse = (str, fallback) => {
+  try { return JSON.parse(str); } catch { return fallback; }
+};
+
 function FacultyPortal({ setRole }) {
 
   const [activeTab, setActiveTab] = useState("home");
   const [assignedTests, setAssignedTests] = useState({});
   const [quizResults, setQuizResults] = useState([]);
   const [studentAssignments, setStudentAssignments] = useState([]);
+  const [approvedCourses, setApprovedCourses] = useState([]);
+  const [announcements, setAnnouncements] = useState([]);
 
   const subjects = {
     DSA: { progress: 82, topics: ["Arrays", "Strings", "DP"] },
@@ -19,13 +25,31 @@ function FacultyPortal({ setRole }) {
   /* ================= LOAD DATA ================= */
 
   useEffect(() => {
-    const results = JSON.parse(localStorage.getItem("quizResults")) || [];
-    const assignments = JSON.parse(localStorage.getItem("assignments")) || [];
-    const facultyTests = JSON.parse(localStorage.getItem("facultyAssignedTests")) || {};
+    const results = safeParse(localStorage.getItem("quizResults"), []) || [];
+    const assignments = safeParse(localStorage.getItem("assignments"), []) || [];
+    const facultyTests = safeParse(localStorage.getItem("facultyAssignedTests"), {}) || {};
+    const allCourses = safeParse(localStorage.getItem("courses"), []) || [];
+    const approved = allCourses.filter(c=>c.status === "approved");
 
     setQuizResults(results);
     setStudentAssignments(assignments);
     setAssignedTests(facultyTests);
+    setApprovedCourses(approved);
+
+    // migrate previous single announcement if present
+    let ann = safeParse(localStorage.getItem("announcements"), null);
+    if (!ann) {
+      const old = localStorage.getItem("announcement");
+      if (old) {
+        ann = [old];
+        localStorage.setItem("announcements", JSON.stringify(ann));
+        localStorage.removeItem("announcement");
+      }
+    }
+    if (ann) {
+      if (Array.isArray(ann)) setAnnouncements(ann);
+      else setAnnouncements([ann]);
+    }
   }, []);
 
   /* ================= ASSIGN TEST ================= */
@@ -57,9 +81,14 @@ function FacultyPortal({ setRole }) {
       <div className="header" style={{ position: "relative" }}>
         <h1>EduNexis Faculty Portal</h1>
         <p>
-          Faculty ID: {JSON.parse(localStorage.getItem("currentUser"))?.id || ""}
+          Faculty ID: {safeParse(localStorage.getItem("currentUser"), {})?.id || ""}
         </p>
         <p>Monitor student progress, assign tests, and review submissions.</p>
+        {announcements.length > 0 && announcements.map((a,i)=>(
+          <p key={i} style={{marginTop:'10px',fontStyle:'italic',fontSize:'0.9rem',color:'#222'}}>
+            Announcement !! {a}
+          </p>
+        ))}
 
         <div style={{ position: "absolute", right: "40px", top: "30px" }}>
           <button
@@ -124,6 +153,17 @@ function FacultyPortal({ setRole }) {
         {activeTab === "courses" && (
           <>
             <h2>Student Courses & Topics</h2>
+            {approvedCourses.length > 0 && (
+              <>
+                <h3>Approved Courses</h3>
+                {approvedCourses.map((c,i)=> (
+                  <div key={i} style={{ marginBottom: "20px" }}>
+                    <h3>{c.title}</h3>
+                    <p>{c.desc}</p>
+                  </div>
+                ))}
+              </>
+            )}
             {Object.keys(subjects).map((sub) => (
               <div key={sub} style={{ marginBottom: "20px" }}>
                 <h3>{sub}</h3>

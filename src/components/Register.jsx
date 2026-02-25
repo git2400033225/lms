@@ -1,5 +1,9 @@
 import React, { useState } from "react";
 
+const safeParse = (str, fallback) => {
+  try { return JSON.parse(str); } catch { return fallback; }
+};
+
 function Register({ setPage }) {
   // display header same as login
 
@@ -18,10 +22,12 @@ function Register({ setPage }) {
     }
 
     // load existing users and ensure defaults seeded (reuse similar logic)
-    const stored = JSON.parse(localStorage.getItem("users")) || [];
+    const stored = safeParse(localStorage.getItem("users"), []) || [];
     const defaults = [
       { id: "2400033225", password: "janu", role: "student" },
-      { id: "2400032574", password: "vinay", role: "faculty" }
+      { id: "2400032574", password: "vinay", role: "faculty" },
+      { id: "2400033231", password: "lekha", role: "admin" },
+      { id: "2400032500", password: "sreeja", role: "creator" }
     ];
     defaults.forEach((d) => {
       if (!stored.find((u) => u.id === d.id)) stored.push(d);
@@ -68,6 +74,8 @@ function Register({ setPage }) {
       <select value={role} onChange={e => setRole(e.target.value)}>
         <option value="student">Student</option>
         <option value="faculty">Faculty</option>
+        <option value="admin">Admin</option>
+        <option value="creator">Content Creator</option>
       </select>
 
       <button onClick={handleRegister}>Register</button>

@@ -228,6 +228,22 @@ button:hover {
   padding: 30px;
   border-radius: 20px;
 }
+.course-card button {
+  width: 45%;
+  min-width: 150px;
+  margin: 10px 2%;
+}
+.small-action {
+  width: 140px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+/* ensure small-action buttons don't stretch full width */
+.small-action:hover {
+  transform: scale(1.03);
+}
 
 .tabs button {
   margin: 10px;
@@ -423,7 +439,103 @@ button:hover {
   background: rgba(0,0,0,0.5);
   display: flex;
   justify-content: center;
+  align-items: center;/* ================= ADMIN THEME ================= */
+
+.admin-bg {
+  min-height: 100vh;
+  background: linear-gradient(to right, #ffe0c3, #ffd1dc);
+  padding-bottom: 40px;
+}
+
+.admin-header {
+  background: linear-gradient(to right, #ff6a00, #ee0979);
+  padding: 40px;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  text-align: center;
+  position: relative;
+  color: white;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.admin-header p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.admin-logout {
+  position: absolute;
+  right: 40px;
+  top: 40px;
+  width: auto;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: white;
+  color: black;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-card {
+  background: #fff4ea;
+  width: 75%;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 30px;
+}
+
+.admin-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.admin-course {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.admin-course p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.approve-btn {
+  width: auto;
+  padding: 6px 18px;
+  margin-right: 10px;
+  border-radius: 20px;
+  background: #56ab2f;
+  color: white;
+}
+
+.reject-btn {
+  width: auto;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: #e74c3c;
+  color: white;
+}
+
+.approved-item {
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
 }
 
 .popup-box {
